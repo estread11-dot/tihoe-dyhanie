@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Заменяется значением флага --base-href при сборке (для размещения в подпапке). -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Тихое дыхание — спокойная практика диафрагмального дыхания с визуальным ритмом, мягким звуком и таймером.">
+  <meta name="theme-color" content="#FFF9F2">
+  <meta name="color-scheme" content="light">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Тихое дыхание">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <title>Тихое дыхание</title>
+
+  <style>
+    /* Светлое «солнечное утро» — независимо от темы системы. */
+    :root { --bg: #FFF9F2; --fg: #243858; --soft: #526580; --sky: #73CFFF;
+            --sky-strong: #2F86CC; --sun: #FFD166; }
+    html, body { margin: 0; height: 100%; background: var(--bg); }
+    #loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 22px;
+      font: 600 18px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--fg);
+    }
+    #loading .dot {
+      width: 84px; height: 84px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #EAF7FF 0 25%, var(--sky) 70%);
+      border: 4px solid var(--sky-strong);
+      box-shadow: 0 0 0 14px rgba(255, 209, 102, 0.35);
+      animation: breathe 8s ease-in-out infinite;
+    }
+    #loading .hint { font-weight: 400; font-size: 15px; color: var(--soft); }
+    @keyframes breathe { 0%, 100% { transform: scale(0.72); } 50% { transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { #loading .dot { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="loading" role="status" aria-live="polite">
+    <div class="dot" aria-hidden="true"></div>
+    <div>Тихое дыхание загружается…</div>
+    <div class="hint">Сделайте мягкий вдох</div>
+  </div>
+  <noscript>
+    <p style="font: 18px system-ui, sans-serif; padding: 24px;">
+      Для работы приложения нужен JavaScript. Включите его в настройках браузера.
+    </p>
+  </noscript>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
